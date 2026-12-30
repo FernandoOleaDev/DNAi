@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNAi — Si la vida empezara de nuevo</title>
+<meta name="description" content="Estudio interactivo de viabilidad. Genética artificial, movimiento y evolución de cuerpos virtuales en tierra y en agua.">
+<meta name="theme-color" content="#071210">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23071210'/%3E%3Cpath d='M9 3C9 16 23 16 23 29M23 3C23 16 9 16 9 29M10 7H22M10 25H22' stroke='%237df5ca' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<style>/*CSS*/</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="logo" viewBox="0 0 36 40"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" transform="rotate(32 18 20)"><path d="M7 2C7 20 29 20 29 38M29 2C29 20 7 20 7 38"/><path d="M8 6H28M10 11H26M8 34H28M10 29H26" stroke-width="1.8"/></g></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12H20M13 5l7 7-7 7"/></symbol>
+<symbol id="origin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="13" cy="11" r="3.3"/><path d="M7 14h.1M11 17h.1M8 8h.1"/></symbol>
+<symbol id="waves" viewBox="0 0 24 24"><path d="M2 7q2 2 5 0t5 0 5 0 5 0M2 12q2 2 5 0t5 0 5 0 5 0M2 17q2 2 5 0t5 0 5 0 5 0"/></symbol>
+<symbol id="land" viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 4-5 5 11H2ZM6 12l3 1 2-2"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.4 7M3 4v6h6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="downIcon" viewBox="0 0 24 24"><path d="M12 2V15M7 10l5 5 5-5M4 16v5h16v-5"/></symbol>
+</defs></svg>
+<a class="skip" href="#idea">Ir al contenido</a>
+<header><div class="wrap bar">
+<a class="brand" href="#inicio"><svg><use href="#logo"/></svg>DNA<span>i</span></a>
+<nav aria-label="Capítulos" id="nav">
+<a href="#idea">La idea</a><a href="#orilla">La orilla</a><a href="#historia">Antecedentes</a><a href="#laboratorio">Física</a><a href="#experimento">Experimento</a><a href="#viabilidad">Viabilidad</a>
+</nav>
+<div class="tools"><button class="bib" data-sources><svg><use href="#book"/></svg>Fuentes <span>29</span></button>
+<button class="miniIcon burger" aria-label="Menú" aria-expanded="false" aria-controls="nav"><svg><use href="#menu"/></svg></button></div>
+</div><div class="progress"></div></header>
+<main id="inicio">
+<div class="hero"><canvas id="dust" aria-hidden="true"></canvas>
+<div class="wrap hgrid">
+<div class="intro">
+<div class="eyebrow"><i></i> Estudio de viabilidad <b>/</b> Vida artificial</div>
+<h1>Si la vida <br>empezara<br><em>de nuevo…</em></h1>
+<p>¿Volverían a surgir las patas y las aletas? DNAi propone repetir la evolución en mundos virtuales y descubrir qué formas de moverse aparecen.</p>
+<div class="actions"><a href="#idea" class="cta">Explorar el estudio <svg class="down"><use href="#arrow"/></svg></a>
+<a class="linkPlay" href="#orilla"><svg><use href="#play"/></svg> Probar la orilla en 3D</a></div>
+</div>
+<figure class="specimen">
+<div class="stage">
+<svg class="scope" viewBox="0 0 800 600" aria-hidden="true">
+<g fill="none" stroke="currentColor">
+<circle cx="400" cy="300" r="270" opacity=".29"/><circle cx="400" cy="300" r="278" stroke-width="6" stroke-dasharray="1 9.91" opacity=".46"/>
+<circle cx="400" cy="300" r="213" opacity=".24" stroke-dasharray="2 7"/>
+<path d="M392 30h16m-8-8v16M392 570h16m-8-8v16M116 300h28m512 0h28M65 70h14m-7-7v14M734 510h14m-7-7v14"/></g></svg>
+<img src="origen.webp" alt="Célula virtual translúcida con filamentos" draggable="false">
+<img class="shown" src="agua.webp" alt="Nadador imaginario con amplias membranas onduladas" draggable="false">
+<img src="tierra.webp" alt="Cuerpo segmentado imaginario con articulaciones y apoyos" draggable="false">
+<button id="point" aria-controls="spot" aria-expanded="false" aria-label="Explorar la anatomía ilustrada"><svg><use href="#plus"/></svg></button>
+<div id="spot" hidden></div>
+</div>
+<figcaption>
+<div class="segments" role="group" aria-label="Ilustración conceptual">
+<button data-art="0" aria-pressed="false"><svg><use href="#origin"/></svg>Origen</button>
+<button data-art="1" aria-pressed="true"><svg><use href="#waves"/></svg>Agua</button>
+<button data-art="2" aria-pressed="false"><svg><use href="#land"/></svg>Tierra</button>
+</div>
+<div class="caption"><span id="figno">Fig. 02</span> &nbsp; / &nbsp; Ilustración conceptual</div>
+</figcaption></figure>
+</div></div>
+
+<section id="idea"><div class="wrap">
+<div class="num">01 <span>La idea</span></div>
+<div class="pair"><h2>De una célula<br>a <em>un cuerpo.</em></h2>
+<div><p class="lead">Sí, tiene sentido construir DNAi. La clave es poder seguir una instrucción heredada hasta el movimiento que hace posible.</p>
+<p>En 2017 la pregunta era cómo surgen las patas. Ahora podemos añadir otra. Si rebobinamos hasta el mismo ancestro y dejamos actuar al azar, ¿cuántas veces vuelve a aparecer una manera de caminar?</p></div></div>
+<div class="growth pane">
+<div class="visual">
+<div class="label topL">Modelo didáctico &nbsp;/&nbsp; 3D</div>
+<button id="rotate" class="miniIcon" aria-label="Pausar giro"><svg><use href="#pause"/></svg></button>
+<canvas id="grow" aria-label="Cuerpo modular tridimensional y hélice simbólica. Arrastra para girar." role="img"></canvas>
+<div class="vfoot"><span id="count"></span><span>Arrastra para girar ↔</span></div>
+</div>
+<div class="sliders">
+<div class="segments levels" role="group" aria-label="Nivel de detalle">
+<button data-level="0" aria-pressed="true">Observar</button>
+<button data-level="1" aria-pressed="false">Entender</button>
+<button data-level="2" aria-pressed="false">Investigar</button>
+</div>
+<div id="levelcopy" aria-live="polite"></div>
+<label>Pasos de crecimiento <output id="nOut" for="n"></output><input type="range" min="0" max="5" value="4" id="n"></label>
+<div id="genes" hidden>
+<label>Ángulo entre ramas <output id="aOut" for="a"></output><input type="range" id="a" min="18" max="125" value="66"></label>
+<label>Escala de los módulos <output id="sOut" for="s"></output><input id="s" type="range" min="55" max="95" value="80"></label>
+</div>
+<div id="rule" hidden><label>Regla de división <select id="branch"><option value="two">Dos ramas iguales</option><option value="mixed">Alternar una y dos</option><option value="one">Una extensión</option></select></label></div>
+<div class="actions"><button id="restart" class="smallAction"><svg><use href="#undo"/></svg>Ver crecer</button><button class="txt" id="reset">Restablecer</button></div>
+</div></div>
+<p class="fine">La hélice representa instrucciones digitales. El dibujo aplica una regla geométrica elegida a mano. Aquí solo cambia un individuo durante su desarrollo. Para observar evolución hace falta comparar poblaciones entre generaciones. <span data-ref="4,17"></span></p>
+<div class="callout genetics"><div class="label">De la instrucción al movimiento</div>
+<h3>¿Cómo puede una protuberancia llegar a hacer lo que hace una mano?</h3>
+<p>En las extremidades de los vertebrados, la posición de las células, las señales que reciben y el momento en que crecen ayudan a organizar el tejido y los dedos. Traducir la actividad de los genes a una anatomía completa sigue siendo un problema abierto. DNAi puede representar parte de esta lógica y hacer visible cada simplificación. <span data-ref="25,26"></span></p>
+<div class="chain"><span>Reglas heredadas</span><i>→</i><span>Señales locales</span><i>→</i><span>Crecimiento</span><i>→</i><span>Fuerzas</span><i>→</i><span>Alimento</span></div>
+<p><strong>Nivel inicial.</strong> Cada célula virtual recibe la misma receta. Su posición, edad y vecinas determinan qué instrucciones se activan. Un cambio que prolongue el crecimiento local podría alargar una protuberancia. Si afecta a una regla compartida, también podría cambiar otras regiones.</p>
+<p><strong>Nivel intermedio.</strong> Una zona de crecimiento puede separarse en varias. Su extensión, orientación y duración pueden variar de forma independiente. Algunas regiones transmiten fuerzas, otras se flexionan o se contraen. Las mismas reglas deben permitir un único saliente, una superficie continua, varias puntas o ninguna.</p>
+<p><strong>Nivel avanzado.</strong> Las células de una malla 3D intercambian señales abstractas, crecen según su entorno y cambian de rigidez. El contacto puede modificar la contracción durante la vida. Si dos puntas llegan a oponerse y retener un objeto, podremos estudiar el agarre. No habrá un gen «mano», un número de dedos objetivo ni una secuencia obligatoria de etapas.</p>
+<p><strong>Cómo verificar la relación.</strong> Registrar qué regla activó cada región. Rehacer al descendiente revirtiendo solo el cambio heredado y volver a darle la misma tarea. Después bloquear el movimiento de esa región, sin quitar su masa. Así podemos separar el efecto de la regla, de la forma y del control.</p>
+</div>
+<div class="columns">
+<div><h3>¿El agua crea aletas?</h3><p>En el experimento propuesto, una copia puede cambiar de ángulo tanto en tierra como en agua. Si ese cambio facilita encontrar alimento en agua, quienes lo heredan podrían dejar más descendencia allí. El medio cambia las consecuencias de la variación. <span data-ref="1"></span></p></div>
+<div><h3>¿Qué significa «más apto»?</h3><p>El más rápido podría gastar todas sus reservas antes de reproducirse. En la fase ecológica contaremos descendientes viables. Antes, usaremos desplazamiento y gasto como objetivos de ingeniería para comprobar la mecánica. <span data-ref="1,6"></span></p></div>
+<div><h3>¿Qué se podría demostrar?</h3><p>Podemos poner a prueba predicciones sobre un mundo cuyas reglas conocemos. Si el mismo apoyo aparece en muchos linajes, eso revela una regularidad del modelo. No decide si la evolución real es cierta, ni si una anatomía era inevitable. <span data-ref="8,10"></span></p></div>
+</div>
+</div></section>
+
+<section id="orilla"><div class="wrap">
+<div class="num">02 <span>La orilla · Piloto 3D</span></div>
+<div class="pair"><h2>La comida está<br><em>en tierra.</em></h2>
+<div><p class="lead">El cuerpo empieza en el agua. Tiene nueve segundos para tocar el alimento naranja que hay al otro lado de la orilla.</p>
+<p>Primero mira al mejor individuo de la última generación. Después activa «Ver todas las generaciones» y elige 16× para recorrer la historia desde la generación 0. Puedes girar el escenario, acercarte y calcular otra población en tu navegador.</p></div></div>
+<div class="beach pane">
+<div id="tank">
+<canvas id="vista3d" aria-label="Playa tridimensional. Arrastra para girar y usa la rueda para acercarte."></canvas>
+<div class="sceneInfo"><span class="label" id="sceneTag"></span><b id="sceneState"></b></div>
+<div class="viewTools"><button id="follow">Seguir cuerpo</button><button id="viewHome" aria-label="Centrar cámara" title="Centrar cámara"><svg><use href="#undo"/></svg></button></div>
+<div class="hint3d">Arrastra para girar · Rueda para acercar</div>
+<div id="noGL" hidden></div></div>
+<div class="transport">
+<button class="cta" id="runView"><svg><use href="#play"/></svg><span>Reproducir</span></button>
+<output id="sec"></output><input type="range" min="0" max="9" value="0" step=".0005" id="seek3d" aria-label="Tiempo de la trayectoria 3D">
+<select id="pace" aria-label="Velocidad de reproducción"><option value=".25">¼×</option><option value="1" selected>1× · Tiempo real</option><option value="4">4×</option><option value="16">16×</option></select>
+<label class="chainPlay"><input id="chainPlay" type="checkbox">Ver todas las generaciones</label>
+</div>
+<div class="population">
+<div class="genpane">
+<div class="genline"><h4 id="genTag">Generación</h4><div class="prevNext"><button id="firstgen">Inicio</button><button id="prevgen" aria-label="Generación anterior">←</button><button id="nextgen" aria-label="Generación siguiente">→</button><button id="lastgen">Final</button></div></div>
+<div id="genBars"></div>
+<div class="small3d">La altura muestra la proporción que tocó el alimento. Una marca gris indica cero llegadas. Elige una generación para ver a su mejor representante.</div>
+</div>
+<div class="stats3d"><div>Llegaron <b id="touch"></b></div><div>Salieron del agua <b id="dry"></b></div><div id="metric"></div></div>
+</div>
+<details class="sequence"><summary>Ver las instrucciones heredadas de este individuo</summary>
+<div id="genome"></div><p class="small3d" id="parentage"></p></details>
+<div class="newrun">
+<div class="genline"><h4>Repetir la historia</h4><button id="loadSaved" class="txt">Recuperar semilla 2017</button></div>
+<p class="small3d">Otra semilla cambia el punto de partida y las mutaciones. Elige «Al azar» con la misma semilla para ver qué ocurre al quitar la selección por rendimiento. El cálculo va a la máxima velocidad de un hilo, sin esperar al dibujo. Al terminar podrás revisar cada generación a tu ritmo.</p>
+<form id="newtrial">
+<label>Semilla <input id="seedInput" type="number" min="0" max="4294967295" step="1" value="2018" required></label>
+<label>Individuos <select id="sizeInput"><option>12</option><option selected>24</option><option>48</option><option>96</option></select></label>
+<label>Generaciones <select id="lengthInput"><option>6</option><option selected>18</option><option>36</option><option>72</option></select></label>
+<label>Progenitores <select id="choiceInput"><option value="tarea">Por tarea</option><option value="azar">Al azar</option></select></label>
+<button class="smallAction" id="startTrial" type="submit">Calcular población <svg><use href="#arrow"/></svg></button>
+<button class="smallAction" type="button" id="cancelTrial" hidden>Detener</button>
+</form>
+<progress id="calcProgress" max="18" value="0" hidden></progress>
+<div id="feedback" aria-live="polite"></div>
+</div></div>
+<p class="fine">El HTML incluye ocho ensayos locales. Cada ensayo nuevo se calcula en este equipo y sustituye al anterior en memoria. Descarga los datos antes de cambiar de ensayo o cerrar el estudio si quieres conservarlos. La reproducción usa posiciones grabadas cada 25 ms e interpoladas entre muestras.</p>
+<div class="columns">
+<div><h3>Qué se hereda</h3><p>El piloto parte de seis módulos unidos, cada uno con dos esferas de contacto. Cuatro números cambian la longitud, la anchura y el reparto de volumen. Otros seis coordinan las articulaciones en dos ejes. La topología es fija. Por ahora, el ejemplo de crecimiento del capítulo anterior y el piloto físico son independientes. Conectarlos es el siguiente paso.</p></div>
+<div><h3>Qué se selecciona</h3><p>Tocar la comida tiene prioridad. Entre quienes llegan se elige el menor tiempo. Si nadie llega, se elige la menor distancia al alimento. Registramos aparte si todo el cuerpo quedó fuera del agua. Es posible comer sin salir por completo.</p></div>
+<div><h3>Qué simplificamos</h3><p>La rampa continúa bajo el agua. Cada esfera puede tocar el suelo y recibir empuje al mismo tiempo. Como el cuerpo es más denso que el agua, puede avanzar por el fondo. No necesita nadar. Las uniones visibles, las plantas y las rocas son decorativas. <span data-ref="28,29"></span></p></div>
+</div>
+<div class="subhead"><h3>¿Y si da igual quién se reproduce?</h3><div class="label">Cuatro pares de ensayos</div></div>
+<p class="introRuns">Repetimos el piloto con cuatro semillas. En cada pareja partimos de las mismas 24 recetas y mantuvimos las reglas de copia y mutación durante 18 generaciones. Solo cambiamos cómo se elegían los progenitores. Pulsa una cifra para cargar la historia completa en el visor.</p>
+<div class="studyTable"><table><caption>Llegadas en la generación 17 · Cada cifra abre su ensayo</caption><thead><tr><th>Semilla</th><th>Por tarea</th><th>Al azar</th><th>Primera llegada<br>por tarea</th></tr></thead>
+<tbody>
+<tr><th>2017</th><td><button data-history="tarea2017">17 / 24 ↗</button></td><td><button data-history="azar2017">0 / 24 ↗</button></td><td>G13</td></tr>
+<tr><th>2018</th><td><button data-history="tarea2018">16 / 24 ↗</button></td><td><button data-history="azar2018">0 / 24 ↗</button></td><td>G10</td></tr>
+<tr><th>2019</th><td><button data-history="tarea2019">0 / 24 ↗</button></td><td><button data-history="azar2019">0 / 24 ↗</button></td><td>Sin llegada</td></tr>
+<tr><th>2020</th><td><button data-history="tarea2020">20 / 24 ↗</button></td><td><button data-history="azar2020">0 / 24 ↗</button></td><td>G04</td></tr>
+</tbody></table></div>
+<p id="readingArchive" class="fine" role="status"></p>
+<div class="two paired"><div><h4>Tres historias con llegada y una sin ella</h4><p>Al seleccionar por la tarea, tres de las cuatro poblaciones tocaron el alimento alguna vez. Cuando se eligieron progenitores al azar, ninguna lo consiguió. La semilla 2019 es especialmente interesante. En su última generación 16 individuos salieron del agua, pero al mejor todavía le faltaron 4,7 cm para comer.</p></div>
+<div><h4>Qué sabemos y qué queda abierto</h4><p>Son 3.456 evaluaciones de población, pero solo cuatro parejas de historias. La comparación sugiere que seleccionar por la tarea ayudó en esta playa. No basta para estimar la probabilidad general de éxito. Faltan más semillas y un ensayo con formas que puedan cambiar su número de ramas.</p></div></div>
+<details class="tech"><summary>Resultados de la semilla 2017 y controles de fiabilidad</summary>
+<div class="two"><div><h4>Una ejecución, 432 evaluaciones</h4><p>Se evaluaron 18 generaciones de 24 individuos, numeradas de 0 a 17. El primer individuo que llegó apareció en la 13. En la última llegaron 17 de 24 y 22 salieron completamente en algún momento. El mejor salió por primera vez a los 5,43 s y tocó el alimento a los 7,42 s.</p>
+<p>Hay copias y descendientes emparentados. Esos 17 aciertos no son 17 orígenes independientes. Repetimos la semilla en Chromium y en Node. La repetición en Chromium 153 sobre un M4 Pro llevó 12,2 s de cálculo, incluidos los controles del finalista. Es una medición puntual. Coincidieron los aciertos y las muestras guardadas de los mejores cuerpos. Algunas magnitudes sin redondear tuvieron pequeñas diferencias numéricas. El ensayo exploratorio usó una sola posición del alimento y una estructura corporal fijada de antemano. El resultado permite estudiar el ajuste de proporciones y de la coordinación. El origen de las patas sigue abierto.</p></div>
+<div><h4>Unos milímetros importan</h4><p>Al repetir al finalista con la mitad del paso físico llegó en 7,44 s. Sin motores no llegó. Con menos fricción (0,68) tardó 8,12 s. Al subirla de 0,86 a 1,04 llegó a salir del agua, pero pasó a unos 2,3 mm de la comida y falló.</p><p>La transición se puede simular, pero el éxito de ese individuo es sensible al terreno. El siguiente ensayo debe variar la posición del objetivo y la pendiente, reservar playas inéditas y comparar con poblaciones que se reproduzcan al azar.</p></div></div></details>
+<details class="tech"><summary>Física, selección y datos reproducibles</summary>
+<div class="two"><div><h4>Escenario y límites</h4><p>MuJoCo 4.2.0, paso fijo de 2,5 ms y pendiente de 0,16 m por metro horizontal. La altura de la superficie es cero. El empuje depende del volumen del casquete sumergido de cada esfera. El arrastre cuadrático se pondera por la fracción de volumen sumergido. La fuerza se aplica en el centro de cada esfera con su momento correspondiente.</p>
+<p>Se omiten olas, estelas, tensión superficial, arrastre de las uniones y deformación de los tejidos. El agua del visor solo ilustra la superficie. La escala es de decímetros. La prueba de inmersión completa del capítulo de física usa una aproximación diferente. <span data-ref="22,28"></span></p></div>
+<div><h4>Cómo pasa una generación a la siguiente</h4><p>Se conservan los tres mejores. Para cada plaza restante hay un 8 % de probabilidad de crear una receta aleatoria. En los demás casos se copia y modifica una receta elegida al azar entre las seis mejores. En el control «Al azar» se baraja la población antes de aplicar el mismo procedimiento. También se permiten progenitores que hayan salido del recinto. Un episodio fuera del recinto o numéricamente inválido recibe la peor puntuación.</p>
+<p>La función de selección desconoce el aspecto. El volumen total de las esferas se conserva, pero el piloto no iguala el gasto energético. No se han probado todavía el desarrollo de nuevas ramas, la reproducción sexual ni el aprendizaje durante la vida. El código descargable reproduce el ensayo con Node y el paquete @mujoco/mujoco 4.2.0. El estudio y el laboratorio están disponibles en GitHub. Cada ensayo nuevo se calcula en tu equipo.</p></div></div></details>
+<div class="actions"><button id="saveTrial" class="smallAction"><svg><use href="#downIcon"/></svg>Datos de la población · JSON</button>
+<button id="saveScript" class="txt">Código del ensayo · MJS ↓</button></div>
+</div></section>
+
+<section id="historia"><div class="wrap">
+<div class="num">03 <span>Antecedentes</span></div>
+<div class="pair"><h2>¿Ya se<br>ha <em>hecho?</em></h2>
+<div><p class="lead">Sí, incluso la parte de crecer desde una célula y desarrollar apéndices que sirven para caminar o nadar.</p>
+<p>La aportación de DNAi puede ser didáctica. En la misma vista podríamos inspeccionar cómo se formó un apéndice, comprobar si impulsa al cuerpo y contar en qué otras historias volvió a aparecer.</p></div></div>
+<div class="history">
+<details><summary><time>1994</time><b>Cuerpos y control evolucionan juntos</b><span>Karl Sims</span></summary>
+<div><p>En <i>Evolved Virtual Creatures</i>, instrucciones heredables construían cuerpos articulados y sus redes de control. Cambiar la tarea daba lugar a nadadores, caminantes y saltadores. El vídeo selecciona ejemplos de varias ejecuciones. Sirve para ver qué es posible, pero no para estimar la frecuencia de cada forma. <span data-ref="2"></span></p><a class="out" href="https://www.karlsims.com/evolved-virtual-creatures.html">Ver el vídeo original</a></div></details>
+<details><summary><time>1999</time><b>Agua, tierra, alimento y reproducción</b><span>Framsticks</span></summary>
+<div><p>Komosinski y Ulatowski combinaron cuerpos de segmentos, redes de control y un entorno 3D con colinas, agua y recursos. Las criaturas podían comer e interactuar. Es un precedente directo del mundo que imaginas. Lo que cuenta como éxito depende de los criterios configurados. <span data-ref="3"></span></p></div></details>
+<details><summary><time>2015–16</time><b>Una célula capaz de construir apéndices</b><span>Joachimczak et al.</span></summary>
+<div><p>En dos dimensiones, las células virtuales siguen copias de una misma red de reglas locales. Aparecieron estructuras que funcionaban como patas, aletas o colas. En un segundo trabajo, un mismo individuo podía transformarse para pasar del agua a tierra o a la inversa. <span data-ref="4,5"></span></p><p><strong>La distinción decisiva.</strong> Crecer desde una célula dando por supuesta la capacidad de dividirse es desarrollo. Investigar cómo se originó la cooperación multicelular requeriría otro experimento.</p></div></details>
+<details open><summary><time>2017–18</time><b>El salto entre la tierra y el agua</b><span>Corucci et al.</span></summary>
+<div><p>El 17 de noviembre de 2017 apareció el trabajo más cercano a la intuición original. Los autores hicieron <strong>15 repeticiones por condición</strong>. En las pruebas de transición cambiaron de medio tras 4.500 de las 9.000 generaciones. <span data-ref="6"></span></p>
+<p>En la figura 22b, un saltador adquirió dos apéndices para nadar. En la 22d, otro linaje conservó casi toda la estructura y cambió qué partes se activaban. La rigidez favoreció la marcha y la flexibilidad favoreció la natación en su modelo. La aparente ventaja de pasar del agua a tierra no alcanzó significación estadística.</p>
+<a class="out" href="https://arxiv.org/pdf/1711.06605#page=27">Comparar los cuerpos de la figura 22</a></div></details>
+<details><summary><time>2020–21</time><b>Hasta el modo de escribir los genes importa</b><span>Miras et al.</span></summary>
+<div><p>Las poblaciones en llano y en pendiente desarrollaron soluciones distintas. Otros ensayos mostraron cómo la representación del cuerpo y el tiempo que se deja actuar a cada robot influyen en las conclusiones. Antes de atribuir una forma a la gravedad hay que comprobar qué tiende a generar el código por sí solo. <span data-ref="7,8,9"></span></p><p>En paralelo, Evolution Gym ofrece tareas comparables con módulos blandos, rígidos y actuadores. Es una referencia para separar la mejora del cuerpo de la mejora del control. <span data-ref="16"></span></p></div></details>
+<details><summary><time>2025</time><b>Cuerpos distintos resuelven la misma tarea</b><span>Jeon et al. · LOKI</span></summary>
+<div><p>El mismo suelo admite bípedos, cuadrúpedos, cuerpos que reptan y cuerpos que giran. LOKI comparte el control entre diseños parecidos y fomenta deliberadamente la diversidad. Demuestra que existen alternativas. Sus proporciones en una galería no miden cómo de frecuentes serían sin esa ayuda. <span data-ref="13"></span></p><a class="out" href="https://loki-codesign.github.io/">Ver las distintas marchas</a></div></details>
+</div>
+<aside class="coral"><svg id="reef" viewBox="0 0 200 160" aria-hidden="true"></svg><div>
+<div class="label">La pista de los corales &nbsp; / &nbsp; 2014</div><h3>Un arrecife de soluciones</h3>
+<p>Salcedo-Sanz y su equipo propusieron <i>Coral Reefs Optimization</i>. Cada solución ocupa una casilla del arrecife. El cruce y la reproducción asexual producen nuevas candidatas que compiten por espacio. Encaja por fecha y contenido con tu recuerdo, aunque es un artículo y el libro sigue sin identificar. <span data-ref="11"></span></p>
+<p>En DNAi probaría esa limitación de espacio más adelante. Primero compararía clonación con mutación frente a cruce entre ramas compatibles, con el mismo presupuesto de evaluaciones. Así sabríamos qué aporta cada mecanismo.</p>
+</div></aside>
+</div></section>
+<section id="laboratorio"><div class="wrap">
+<div class="num">04 <span>Laboratorio</span></div>
+<div class="pair"><h2>Un cuerpo.<br><em>Dos medios.</em></h2>
+<div><p class="lead">Si enviamos exactamente la misma señal a cuatro articulaciones, ¿en qué medio avanzará más el cuerpo?</p>
+<p>Antes de probar la orilla aislamos el efecto del medio. La vista superior reconstruye dos recorridos calculados en el navegador con MuJoCo, un motor de física 3D. El cuerpo y las señales se diseñaron a mano. Aún no interviene la evolución.</p></div></div>
+<div class="playback pane">
+<div class="ptop"><div class="label"><i></i> Prueba física 01 &nbsp; / &nbsp; Trayectorias grabadas</div><span class="caption">Vista superior · Misma escala</span></div>
+<div class="track"><div><h3><svg><use href="#land"/></svg>Tierra</h3><output id="landOut">0,0 cm</output></div><canvas id="soilTrace" aria-label="Desplazamiento en suelo plano"></canvas></div>
+<div class="track"><div><h3><svg><use href="#waves"/></svg>Agua</h3><output id="seaOut">0,0 cm</output></div><canvas id="waterTrace" aria-label="Desplazamiento en inmersión completa"></canvas></div>
+<div class="player"><button class="cta" id="toggle"><svg><use href="#play"/></svg><span>Reproducir</span></button>
+<input id="timebar" type="range" min="0" max="100" step="1" value="0" aria-label="Tiempo de simulación"><output for="timebar" id="clock">0,00 / 4 s</output>
+<button id="rewind" class="miniIcon" aria-label="Volver al inicio"><svg><use href="#undo"/></svg></button></div>
+</div>
+<p class="fine">La línea de puntos marca la salida del centro de masa. Se mide la distancia horizontal en línea recta desde ese punto, incluso si el cuerpo serpentea.</p>
+<div class="columns">
+<div><h3>7,3 cm sobre el suelo</h3><p>El cuerpo se curva, pero al deslizarse sobre una superficie plana con la misma fricción en todas las direcciones avanza poco. No dispone de apoyos especiales ni de ruedas.</p></div>
+<div><h3>50,9 cm bajo el agua</h3><p>En inmersión completa, la resistencia depende de la orientación de cada segmento. La misma onda articular produce más desplazamiento neto. Con los motores apagados, ambos recorridos horizontales se quedan por debajo de 0,001 cm.</p></div>
+<div><h3>¿Ganaría siempre?</h3><p>Solo sabemos lo que hizo este cuerpo en cuatro segundos. El movimiento real de las piezas y la energía consumida pueden variar aunque las órdenes sean iguales. Habría que probar otros cuerpos, costes y condiciones.</p></div>
+</div>
+<details class="tech"><summary>Cómo se hizo la prueba y qué cambia al afinar el cálculo</summary>
+<div class="two"><div><h3>Configuración</h3><p>Cinco elipsoides idénticos de 12 × 6,8 × 6 cm, densidad de 1.000 kg/m³, unidos en cadena. Cuatro bisagras con límite de ±50° reciben una onda de 1,25 Hz y amplitud final de 0,58 rad. El integrador <code>implicitfast</code> avanza a pasos de 2 ms. MuJoCo 4.2.0, WebAssembly de un solo hilo. <span data-ref="21,22"></span></p><p>En suelo, gravedad de 9,81 m/s² y fricción de deslizamiento 0,65. En agua sin fondo, flotación neutra por segmento, densidad del fluido de 1.000 kg/m³ y viscosidad de 0,001 Pa·s. Es una aproximación por elipsoides, sin superficie ni estelas.</p></div>
+<div><h3>Control numérico</h3><p>Con pasos de 1 ms se obtuvieron 7,8 y 50,2 cm, respectivamente. Cambió más el resultado relativo de tierra. La diferencia entre los dos medios se mantiene en esta prueba, aunque el valor exacto es sensible al paso.</p><p>Dos repeticiones por medio coincidieron en las 101 muestras guardadas, redondeadas a cinco decimales en metros. Se conservan las coordenadas de las uniones cada 40 ms, el modelo XML, los controles y las mediciones de tiempo. <span data-ref="23"></span></p>
+<button class="smallAction" id="download"><svg><use href="#downIcon"/></svg> Descargar datos de la prueba · JSON</button>
+</div></div></details>
+</div></section>
+
+<section id="experimento"><div class="wrap">
+<div class="num">05 <span>Experimento propuesto</span></div>
+<div class="pair"><h2>Rebobinar<br><em>la evolución.</em></h2>
+<div><p class="lead">¿Cuánto decide el medio, cuánto decide el azar y cuánto hemos decidido nosotros al programar el cuerpo?</p>
+<p>Guardaríamos el ancestro y todas sus instrucciones. Desde esa instantánea podríamos repetir exactamente una historia o cambiar solo el azar para ver qué alternativas aparecen. Avida ya ha usado esta lógica para estudiar funciones en organismos digitales. <span data-ref="10"></span></p></div></div>
+<div class="mandate"><div class="label">Regla central</div><h3>Solo cuenta lo que la criatura consigue.</h3>
+<p>La selección recibe el resultado de la tarea. No puede leer la silueta, la simetría, el tamaño de un apéndice, la cantidad de piezas ni su parecido con un animal. Si dos cuerpos consiguen lo mismo con idénticos recursos, tienen la misma oportunidad de reproducirse. Para las réplicas formales usaremos un sorteo en caso de empate. En el piloto de la orilla los empates exactos aún conservan el orden de entrada.</p></div>
+<div class="objectives pane">
+<div id="mission" role="group" aria-label="Cambiar objetivo"><button data-task="0" aria-pressed="false">01 &nbsp; Alcanzar</button><button data-task="1" aria-pressed="true">02 &nbsp; Extraer</button><button data-task="2" aria-pressed="false">03 &nbsp; Transportar</button><button data-task="3" aria-pressed="false">04 &nbsp; Sobrevivir</button></div>
+<div class="two"><svg id="map" role="img" aria-label="Esquema de la tarea" viewBox="0 0 430 214"></svg><div id="taskcopy" aria-live="polite"></div></div>
+</div>
+<p class="fine">Cada objetivo se ensaya con poblaciones independientes, en ambos medios cuando sea físicamente comparable. El círculo de salida marca una posición, no una anatomía. Probar primero cada desafío por separado y después secuencias de tareas en distinto orden evita imponer una historia hacia la mano. <span data-ref="27"></span></p>
+<div class="protocol pane">
+<div class="ptop"><div class="label">Diseño del ensayo &nbsp; / &nbsp; Sin resultados todavía</div></div>
+<div class="routes" role="group" aria-label="Selecciona una rama del experimento">
+<div class="seed"><svg><use href="#origin"/></svg><div>Ancestro común<small>Reglas heredables</small></div></div>
+<svg class="fork" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0v60 M300 0C300 45 4 15 4 60M300 0C300 45 596 15 596 60"/></svg>
+<button data-route="0" aria-pressed="true"><svg><use href="#land"/></svg>Tierra</button>
+<button data-route="1" aria-pressed="false"><svg><use href="#waves"/></svg>Agua</button>
+<button data-route="2" aria-pressed="false"><svg><use href="#origin"/></svg>Control neutro</button>
+</div>
+<div id="routecopy" class="two" aria-live="polite"></div>
+</div>
+<div class="subhead"><h3>Una historia en cuatro pasos</h3><div class="label">Protocolo inicial</div></div>
+<ol class="steps">
+<li><div><h4>Heredar instrucciones</h4><p>Una célula digital lee reglas locales para extenderse, detenerse, bifurcarse o cambiar de escala. Cada módulo puede aportar masa, rigidez y, si tiene unión móvil, amplitud y fase. Un oscilador coordina las piezas. El archivo del cuerpo no contiene las palabras «pata» ni «aleta».</p>
+<p>Empezar con copia asexual. Una mutación puede ajustar una cantidad, duplicar una regla o eliminarla. Usar idéntica distribución de cambios en ambos medios y registrar cuerpos inviables, solapamientos y topes de crecimiento. Es una abstracción de herencia, sin pretensión de reproducir ADN molecular.</p></div></li>
+<li><div><h4>Probar una población</h4><p>Para cada réplica generar una familia de variantes a partir del mismo fundador. Copiar esa familia a cada condición y usar después secuencias aleatorias independientes. Registrar semillas separadas para mutación, reproducción y escenario. Si solo existe una esfera inmóvil, permitir cambios neutros hasta que nazca movimiento.</p>
+<p>Primero comparar el avance del centro de masa hacia una meta, tras estabilizar el cuerpo y con el mismo presupuesto de recursos y trabajo mecánico positivo. Después introducir alimento en posiciones nuevas, descontar mantenimiento y movimiento y exigir una reserva para dejar descendencia. Conservar ambos experimentos por separado.</p></div></li>
+<li><div><h4>Separar cuerpo, conducta y azar</h4><p>Comparar la evolución conjunta con dos controles, cuerpo fijo y control variable, o cuerpo variable y oscilador común. Reservar terrenos y posiciones de alimento fuera de la selección. Al final, congelar las instrucciones y probar cada finalista en su medio y en el contrario.</p>
+<p>Una ventaja local exige que los nativos superen a los forasteros en su propia prueba. Comparar ambos grupos dentro del mismo medio evita confundir un medio fácil con un linaje mejor. Si gana el mismo grupo en los dos, estudiar si ha surgido un generalista.</p></div></li>
+<li><div><h4>Contar tantas historias como finales</h4><p>Empezar con un piloto de 10 familias por condición. Antes de ampliar, fijar los rasgos y los umbrales de clasificación, elegir más fundadores y calcular las réplicas necesarias según la variabilidad observada. Guardar incluso las extinciones y los ensayos fallidos.</p>
+<p>Presentar el número de familias que resuelven la tarea sobre el total, con intervalos de Wilson del 95 % por condición. Para comparar medios, remuestrear las familias emparejadas y mostrar diferencias e incertidumbre. Cien hermanos no equivalen a cien historias independientes.</p></div></li>
+</ol>
+<div class="subhead"><h3>¿Cuándo llamaríamos «pata» a una rama?</h3></div>
+<div class="columns criteria">
+<div><div class="label">01 &nbsp; Forma</div><h3>¿Se parecen?</h3><p>Medir extensión relativa, simetría, extremos libres y articulaciones. Comparar la distribución con el control neutro. Una silueta repetida también podría proceder de una regla de división demasiado restrictiva. <span data-ref="8,9"></span></p></div>
+<div><div class="label">02 &nbsp; Función</div><h3>¿Hacen lo mismo?</h3><p>Buscar contacto periódico que sostiene peso y aporta impulso hacia la meta. En agua, medir el impulso hidrodinámico de la superficie móvil. Bloquear la articulación y repetir, manteniendo masa y geometría. Si apenas afecta, su función sigue en duda.</p></div>
+<div><div class="label">03 &nbsp; Alternativas</div><h3>¿Cuál rinde mejor?</h3><p>Comparar recursos obtenidos y energía gastada con referencias diseñadas a mano de igual masa, potencia y presupuesto de ajuste. Si una forma gana de manera consistente en escenarios nuevos, será mejor para esa tarea y esas reglas.</p></div>
+</div>
+<div class="callout"><h3>Un experimento y dos maneras de leerlo</h3><p><strong>Repetir</strong> mide frecuencias sin dar premios por el aspecto. Con el mismo ancestro estudiaremos repetibilidad. Para hablar de convergencia con más confianza, comprobaremos que la función aparece de forma independiente desde cuerpos iniciales diferentes.</p><p><strong>Explorar</strong> conserva la mejor solución de cada combinación de rasgos, por ejemplo, número de ramas y proporción del cuerpo en contacto con el suelo. MAP-Elites inspira este atlas. Usaremos solo la idea del mapa, una vez guardados los resultados. El atlas no elegirá progenitores ni bonificará formas raras. Para buscar alternativas cambiaremos las tareas, los medios y las semillas. <span data-ref="12,13"></span></p></div>
+<details class="tech"><summary>Cuatro maneras de equivocarnos y cómo detectarlas</summary><div class="two">
+<div><h4>Ganar al caer</h4><p>Una torre se inclina y su punta cruza la meta. Medir el centro de masa tras el asentamiento, exigir progreso sostenido y duplicar el tiempo del ensayo. <span data-ref="14"></span></p></div>
+<div><h4>Nadar gracias a un error</h4><p>Repetir con la mitad del paso, motores apagados y otra aproximación del agua. Un modelo de arrastre puede incluso ocultar modos de propulsión que sí aparecen con partículas. <span data-ref="15,22"></span></p></div>
+<div><h4>Confundir la forma con el aprendizaje</h4><p>Un cuerpo nuevo puede perder porque aún no sabe moverse. Conceder a cada cuerpo el mismo tiempo de ajuste y registrar los resultados antes y después. <span data-ref="16"></span></p></div>
+<div><h4>Seleccionar solo los vídeos bonitos</h4><p>Publicar la definición de éxito antes de ver los finalistas. Informar del denominador, fallos, inmóviles y extinciones. Si faltan patas, revisar restricciones y presupuesto antes de interpretar una ausencia.</p></div>
+</div></details>
+</div></section>
+<section id="viabilidad"><div class="wrap">
+<div class="num">06 <span>Viabilidad</span></div>
+<div class="pair"><h2>¿Podemos<br><em>construirlo?</em></h2>
+<div><p class="lead">Sí. Seguiría en el navegador, con un visor 3D y un cálculo físico que pueda seguir trabajando aunque no estemos mirando.</p>
+<p>Ya hemos probado una cadena articulada y una orilla 3D. Falta medir cómo cambia el coste cuando cada cuerpo puede tener un número distinto de piezas. La prueba local permite dimensionar un primer ensayo con cuerpos pequeños. Aún no sabemos cuánto tardará en aparecer una estrategia útil.</p></div></div>
+<div class="estimate pane">
+<div>
+<div class="label">Calculadora &nbsp; / &nbsp; Primera aproximación</div>
+<h3>El coste de repetir</h3>
+<label>Individuos por población <output for="pop"></output><input id="pop" type="range" min="16" max="256" step="16" value="64"></label>
+<label>Generaciones <output for="gen"></output><input id="gen" type="range" min="10" max="500" step="10" value="100"></label>
+<label>Familias por medio <output for="runs"></output><input id="runs" type="range" min="1" max="50" value="10"></label>
+<label>Escenarios por individuo <output for="maps"></output><input id="maps" type="range" min="1" max="10" value="1"></label>
+</div>
+<div class="result"><p>Tiempo de cálculo estimado</p><output id="cost"></output><div id="episodes"></div><div class="bars"><span></span><span></span></div>
+<div class="cells"><span>Tierra <b id="landCost"></b></span><span>Agua <b id="seaCost"></b></span></div>
+<p class="fine">El cálculo usa la prueba de cinco piezas del capítulo de física, independiente del ensayo de la orilla. Dos medios, un hilo, sin gráficos. Supone episodios de 4 s y el mismo coste que la cadena de cinco piezas. No incluye controles adicionales, selección, entrenamiento, registro ni generación de geometrías nuevas.</p></div>
+</div>
+<details class="tech"><summary>De dónde salen los tiempos</summary>
+<div class="two"><div><h4>Medición local</h4>
+<p>Apple M4 Pro, Chromium 153 sin interfaz, MuJoCo 4.2.0 en WebAssembly. Se calentó el motor con cinco episodios por medio y se cronometraron cinco lotes de diez, reconstruyendo el modelo en cada episodio. Los 2.000 pasos incluyen el envío de las órdenes. No se dibujó ni grabó durante los lotes.</p></div>
+<div><h4>Mediana del tiempo por episodio</h4><p>En tierra, 10,23 ms (medias de lote de 10,11 a 10,41 ms). En agua, 25,55 ms (de 25,24 a 26,17 ms). Multiplicamos la suma por individuos, generaciones, familias y escenarios. Esta extrapolación lineal sirve para elegir el piloto. Un cuerpo más articulado puede costar mucho más.</p></div></div></details>
+<div class="subhead"><h3>La tecnología que probaría primero</h3></div>
+<div class="columns">
+<div><h4>Visor · Three.js</h4><p>TypeScript y Three.js sobre WebGL 2 para orbitar alrededor del cuerpo, seleccionar una pieza y resaltar su regla heredada, sus contactos y su coste. Mostrar solo las historias elegidas. WebGL dibuja la escena. La velocidad de evaluación depende sobre todo de la física. <span data-ref="20"></span></p></div>
+<div><h4>Motor · MuJoCo</h4><p>Física de paso fijo en un <i>worker</i> separado. Empezar con cuerpos articulados e inmersión completa. Para tejidos deformables habría que validar otra representación. La integración web sigue en desarrollo. Three.js con Rapier es otra opción para suelo y articulaciones. <span data-ref="19,21,22"></span></p></div>
+<div><h4>Historias · Datos</h4><p>Conservar reglas, padres, parámetros, estados, semillas, versión y trayectorias seleccionadas. Si los lotes crecen, medir cálculo nativo con modelos de dimensiones compatibles. Unity seguiría siendo una opción para un visor dedicado. No hemos comparado su rendimiento. <span data-ref="23,24"></span></p></div>
+</div>
+<div class="subhead"><h3>Cómo crecería DNAi</h3><div class="label">Hitos propuestos</div></div>
+<div class="roadmap">
+<div><b>01</b><h4>Ver nacer</h4><p>Construir desde una célula digital un cuerpo 3D que pueda moverse. Seleccionar una pieza para ver la regla que la creó. Avanzar cuando una misma receta reconstruya la misma anatomía sin solapamientos.</p></div>
+<div><b>02</b><h4>Ver heredar</h4><p>Reproducir la secuencia abuelo, progenitor y descendiente. Señalar la instrucción que cambió y volver a probarla por separado. Exigir una mejora frente al control neutro en escenarios reservados.</p></div>
+<div><b>03</b><h4>Comparar mundos</h4><p>Separar las ramas de tierra y agua. Repetir con semillas nuevas, cruzar los medios y construir el atlas de alternativas a partir del historial. Publicar las historias completas aunque los resultados contradigan la predicción.</p></div>
+<div><b>04</b><h4>Buscar alimento</h4><p>Introducir reservas, competencia, cruce y después retos de extracción, transporte y sensores de luz con coste. Probar si miran hacia señales útiles en mapas nuevos. Detectar luz con un sensor dado y desarrollar un ojo son problemas diferentes. <span data-ref="18"></span></p></div>
+</div>
+<div class="end"><div class="label">Primera decisión de diseño</div><h2>Dejar que el cuerpo<br><em>nos sorprenda.</em></h2>
+<p>Empezaría por una familia que podamos rebobinar entera. Si al tocar una rama vemos de dónde vino, qué fuerza produjo y por qué dejó descendencia, DNAi ya habrá enseñado algo, aunque esa rama nunca se parezca a una pata.</p>
+<div class="actions"><button class="cta" data-sources><svg><use href="#book"/></svg>Consultar las 29 fuentes</button><a class="out" href="https://github.com/FernandoOleaDev/DNAi">Proyecto en GitHub</a></div>
+</div></div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#inicio"><svg><use href="#logo"/></svg>DNA<span>i</span></a><span>Estudio interactivo · Diciembre de 2026</span><a href="#inicio">Volver al inicio ↑</a></div></footer>
+<dialog id="sources" aria-labelledby="stitle">
+<div class="dhead"><div class="num">29 <span>Referencias</span></div><button class="miniIcon" id="closeSources" aria-label="Cerrar fuentes"><svg><use href="#close"/></svg></button></div>
+<div class="dcontent"><h2 id="stitle">Fuentes <em>y lecturas.</em></h2><p>Selección de artículos, proyectos y documentación. Las figuras de portada son ilustraciones generadas para DNAi. La prueba física y el diseño experimental son propios. Los enlaces externos requieren conexión.</p>
+<label class="search"><input type="search" id="filter" aria-label="Filtrar fuentes" placeholder="Buscar por autor, tema o año…"></label>
+<div id="list"></div></div></dialog>
+<script>const PHYS=/*DATA*/, REFS=/*SOURCES*/;
+/*JS*/</script>
+<!--SHORE-->
+<!--LICENSES-->
+</body></html>

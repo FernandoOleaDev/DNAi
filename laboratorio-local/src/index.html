@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DNAi · La orilla — Laboratorio 3D</title>
+<meta name="theme-color" content="#091512">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23071210'/%3E%3Cpath d='M9 3C9 16 23 16 23 29M23 3C23 16 9 16 9 29M10 7H22M10 25H22' stroke='%237df5ca' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 36 40" class="mark" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" transform="rotate(32 18 20)"><path d="M7 2C7 20 29 20 29 38M29 2C29 20 7 20 7 38"/><path d="M8 6H28M10 11H26M8 34H28M10 29H26" stroke-width="1.8"/></g></svg>DNA<span>i</span><small>Laboratorio 3D</small></div>
+<nav aria-label="Modo de observación">
+<button data-tab="single" aria-pressed="true"><i data-icon="planet"></i>Simulación</button>
+<button data-tab="compare"><i data-icon="split"></i>Comparar</button>
+<button data-tab="lineage"><i data-icon="tree"></i>Linaje</button>
+</nav>
+<div class="hTools"><button id="about" aria-label="Guía y atajos" title="Guía y atajos"><i data-icon="help"></i></button><button id="new" class="primary"><i data-icon="plus"></i>Nuevo ensayo</button></div>
+</header>
+<main id="lab">
+<div class="theater" id="theater">
+ <div class="stage" id="stage">
+  <canvas id="canvas" aria-label="Orilla 3D. Arrastra para girar, usa la rueda para acercarte y pulsa sobre el cuerpo para inspeccionarlo."></canvas>
+  <div class="wash"></div>
+  <div class="sceneTitle">
+   <button id="trial" class="glass badge"><i data-icon="layers"></i><span id="seedName">Semilla 2017</span><i data-icon="down"></i></button>
+   <h1>La orilla</h1>
+   <div id="mission">Alcanzar el alimento en tierra</div>
+  </div>
+  <div class="viewTools glass">
+   <button id="trail" aria-label="Mostrar trayectoria" title="Trayectoria del cuerpo (T)" aria-pressed="false"><i data-icon="route"></i></button>
+   <button id="snapshot" title="Guardar imagen 3D" aria-label="Guardar imagen 3D"><i data-icon="photo"></i></button>
+   <button id="full" title="Ampliar visor (F)" aria-label="Ampliar visor"><i data-icon="full"></i></button>
+  </div>
+  <div class="splitline"></div>
+  <div class="splitlabel" id="nameA"></div><div class="splitlabel" id="nameB"></div>
+  <div id="tagFood" class="targetTag" hidden><span class="foodText">Alimento</span><b></b></div>
+  <div id="scanLabel" hidden></div>
+  <div class="glass" id="loading" role="status">Abriendo la orilla…</div>
+  <div id="toast" class="glass" role="status" hidden></div>
+  <div class="sceneBottom">
+    <div class="glass camset" role="group" aria-label="Cámara">
+     <button data-camera="wide" title="Ver el recorrido completo (1)"><i data-icon="wide"></i><span>General</span></button>
+     <button data-camera="follow" title="Seguir al organismo (2)" aria-pressed="true"><i data-icon="focus"></i><span>Seguir</span></button>
+     <button data-camera="close" title="Ver en detalle (3)"><i data-icon="zoom"></i><span>Detalle</span></button>
+     <button data-camera="top" title="Vista desde arriba (4)"><i data-icon="top"></i><span>Cenital</span></button>
+    </div>
+    <div class="styles"><button id="skin" class="glass badge" aria-haspopup="true" aria-expanded="false"><i data-icon="box"></i><span id="skinName">Piel</span><i data-icon="up"></i></button>
+     <div id="skins" class="popover" hidden><button data-skin="skin"><i data-icon="box"></i>Piel ilustrativa</button><button data-skin="xray"><i data-icon="scan"></i>Interior</button><button data-skin="physics"><i data-icon="atom"></i>Cuerpo físico</button></div>
+    </div>
+  </div>
+  <div id="noGL" hidden><h2>Vista 3D no disponible</h2><p>El visor necesita WebGL 2. Abre este archivo en un navegador de escritorio con aceleración gráfica. Los datos y el linaje siguen disponibles.</p></div>
+ </div>
+ <div class="transport">
+  <button id="reset" title="Volver al inicio del episodio (R)" aria-label="Reiniciar"><i data-icon="rewind"></i></button>
+  <button id="play" class="primary" title="Reproducir o pausar (espacio)" aria-label="Reproducir"><i data-icon="play"></i></button>
+  <div class="readout"><strong id="elapsed">0,00</strong><span> / </span><span id="length">9,00 s</span></div>
+  <div class="scrub" id="scrub"><div id="scrubHint"></div><div id="dryMarker" class="event" hidden></div><input id="seek" aria-label="Tiempo del episodio" type="range" min="0" max="9" value="0" step="any"></div>
+  <div class="speedbox"><button id="speed" aria-haspopup="true" aria-expanded="false"><span id="rate">1×</span><i data-icon="down"></i></button><div class="popover" id="rates" hidden></div></div>
+  <button id="sequence" title="Ver todas las generaciones desde el inicio (G)"><i data-icon="sequence"></i><span>Ver evolución</span></button>
+ </div>
+</div>
+<section class="timeline" id="timeline">
+ <div class="timeHead">
+  <div class="change"><button id="prev" title="Generación anterior (←)" aria-label="Generación anterior"><i data-icon="left"></i></button><h2>Generación <span id="current">17</span><small id="total"> / 17</small></h2><button id="next" title="Generación siguiente (→)" aria-label="Generación siguiente"><i data-icon="right"></i></button></div>
+  <div id="legend"><span>Salieron del agua</span><span>Llegaron a la comida</span></div>
+ </div>
+ <div id="timelineInner"><div id="plot"></div><div id="graphTip" hidden></div></div>
+</section>
+<aside aria-label="Inspector">
+ <div id="stats"></div>
+ <div id="inspect"></div>
+</aside>
+</main>
+<dialog id="dialog" aria-labelledby="modalHeading"><div class="dhead"><h2 id="modalHeading"></h2><button id="close" aria-label="Cerrar"><i data-icon="close"></i></button></div><div id="content"></div></dialog>
+<!--PAYLOAD-->
+<script>/*APP*/</script>
+<!--LICENSE-->
+</body></html>

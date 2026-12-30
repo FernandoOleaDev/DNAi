@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource-variable/newsreader": "^6.0.3",
+    "@fontsource/ibm-plex-mono": "^6.0.2",
+    "@mujoco/mujoco": "^4.2.0",
+    "esbuild": "^0.25.11",
+    "three": "^0.180.0"
+  }
+}
